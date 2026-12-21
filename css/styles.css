@@ -51,16 +51,25 @@ nav a:hover, .text-link:hover { color: var(--accent); }
 .store, .primary, .text-link { display: inline-flex; align-items: center; justify-content: center; gap: 15px; }
 .shop-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; max-width: 100%; }
 .shop-icon { width: 27px; height: 27px; object-fit: contain; flex: none; }
-.store { padding: 8px 12px; border: 1px solid #8e887e; border-radius: 2px; gap: 8px; white-space: nowrap; }
-.store:hover { background: #eae5da; }
+.store, .primary {
+  border: 1px solid transparent;
+  border-image: url("../assets/images/embroidery/shop-button.png") 129 110 115 108 fill / 13px 11px 12px / 0 round;
+  filter: drop-shadow(0 1px 1px #68513c40);
+  transition: filter .2s ease;
+}
+.store { padding: 10px 14px; gap: 8px; white-space: nowrap; }
+.store:hover, .primary:hover { filter: brightness(.97) drop-shadow(0 2px 2px #68513c50); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) min(44%, 510px, max(340px, calc(80svh - 176px))); align-items: center; gap: clamp(32px, 4.5vw, 80px); padding-block: clamp(55px, 5.2vw, 88px); }
 h1 { font-size: clamp(56px, 5.5vw, 92px); letter-spacing: -.049em; line-height: .96; text-wrap: balance; }
 h1 span { display: block; margin-top: .14em; font-size: .72em; line-height: 1.05; }
 .lead { max-width: 620px; margin-top: 24px; color: var(--muted); line-height: 1.7; }
-.primary { margin-top: 29px; padding: 14px 22px; background: #eee9e0; border: 1px solid var(--ink); border-radius: 2px; color: var(--ink); gap: 12px; }
-.primary:hover { background: #e1d9cb; }
+.primary { margin-top: 29px; padding: 18px 26px; color: var(--ink); gap: 12px; }
 .featured { width: 100%; justify-self: end; }
-.mount { padding: clamp(7px, .7vw, 13px); background: #fffcf5; border: 1px solid #d6cec1; box-shadow: 0 7px 17px -9px #53443166, 0 1px 3px #53443122; }
+.mount {
+  border: clamp(12px, 1vw, 17px) solid transparent;
+  border-image: url("../assets/images/embroidery/photo-frame.png") 78 77 / 1 / 0 round;
+  filter: drop-shadow(0 3px 4px #53443155);
+}
 .mount img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
 .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .controls { display: flex; align-items: center; gap: 10px; margin-left: auto; }
