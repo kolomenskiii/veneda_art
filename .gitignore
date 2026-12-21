@@ -1,0 +1,9 @@
+/ref/
+/assets/brand/monogram.svg
+/node_modules/
+/test-results/
+/playwright-report/
+/.playwright/
+*.log
+.DS_Store
+Thumbs.db
