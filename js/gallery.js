@@ -11,6 +11,27 @@ function step(index, direction, length) {
   return (index + direction + length) % length;
 }
 
+const toySlider = byId("toy-slider");
+const toyPrev = byId("toy-prev");
+const toyNext = byId("toy-next");
+
+function scrollToys(direction) {
+  const [first, second] = toySlider.children;
+  const slideWidth = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+  toySlider.scrollBy({ left: direction * slideWidth });
+}
+
+function updateToyControls() {
+  toyPrev.disabled = toySlider.scrollLeft <= 1;
+  toyNext.disabled = toySlider.scrollLeft >= toySlider.scrollWidth - toySlider.clientWidth - 1;
+}
+
+toyPrev.addEventListener("click", () => scrollToys(-1));
+toyNext.addEventListener("click", () => scrollToys(1));
+toySlider.addEventListener("scroll", updateToyControls, { passive: true });
+window.addEventListener("resize", updateToyControls);
+updateToyControls();
+
 const dialog = document.querySelector("dialog");
 let currentCollection;
 let currentIndex;
