@@ -34,7 +34,24 @@ function setupSlider(name) {
   updateControls();
 }
 
-setupSlider("toy");
+const extraToys = collections.toys.slice(6);
+const moreToys = byId("toy-more");
+
+if (extraToys.length) {
+  for (const link of extraToys) {
+    link.closest("figure").hidden = true;
+  }
+  moreToys.hidden = false;
+  moreToys.addEventListener("click", () => {
+    for (const link of extraToys) {
+      link.closest("figure").hidden = false;
+    }
+    moreToys.setAttribute("aria-expanded", "true");
+    moreToys.hidden = true;
+    extraToys[0].focus({ preventScroll: true });
+  });
+}
+
 setupSlider("painting");
 
 const dialog = document.querySelector("dialog");
