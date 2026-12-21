@@ -11,26 +11,31 @@ function step(index, direction, length) {
   return (index + direction + length) % length;
 }
 
-const toySlider = byId("toy-slider");
-const toyPrev = byId("toy-prev");
-const toyNext = byId("toy-next");
+function setupSlider(name) {
+  const slider = byId(`${name}-slider`);
+  const prev = byId(`${name}-prev`);
+  const next = byId(`${name}-next`);
 
-function scrollToys(direction) {
-  const [first, second] = toySlider.children;
-  const slideWidth = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-  toySlider.scrollBy({ left: direction * slideWidth });
+  function scrollSlides(direction) {
+    const [first, second] = slider.children;
+    const slideWidth = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    slider.scrollBy({ left: direction * slideWidth });
+  }
+
+  function updateControls() {
+    prev.disabled = slider.scrollLeft <= 1;
+    next.disabled = slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 1;
+  }
+
+  prev.addEventListener("click", () => scrollSlides(-1));
+  next.addEventListener("click", () => scrollSlides(1));
+  slider.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", updateControls);
+  updateControls();
 }
 
-function updateToyControls() {
-  toyPrev.disabled = toySlider.scrollLeft <= 1;
-  toyNext.disabled = toySlider.scrollLeft >= toySlider.scrollWidth - toySlider.clientWidth - 1;
-}
-
-toyPrev.addEventListener("click", () => scrollToys(-1));
-toyNext.addEventListener("click", () => scrollToys(1));
-toySlider.addEventListener("scroll", updateToyControls, { passive: true });
-window.addEventListener("resize", updateToyControls);
-updateToyControls();
+setupSlider("toy");
+setupSlider("painting");
 
 const dialog = document.querySelector("dialog");
 let currentCollection;

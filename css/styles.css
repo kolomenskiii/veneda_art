@@ -53,7 +53,7 @@ nav a:hover, .text-link:hover { color: var(--accent); }
 .shop-icon { width: 27px; height: 27px; object-fit: contain; flex: none; }
 .store, .primary {
   border: 1px solid transparent;
-  border-image: url("../assets/images/embroidery/shop-button.png") 129 110 115 108 fill / 13px 11px 12px / 0 round;
+  border-image: url("../assets/images/embroidery/shop-button.webp") 129 110 115 108 fill / 13px 11px 12px / 0 round;
   filter: drop-shadow(0 1px 1px #68513c40);
   transition: filter .2s ease;
 }
@@ -67,7 +67,7 @@ h1 span { display: block; margin-top: .14em; font-size: .72em; line-height: 1.05
 .featured { width: 100%; justify-self: end; }
 .mount {
   border: clamp(12px, 1vw, 17px) solid transparent;
-  border-image: url("../assets/images/embroidery/photo-frame.png") 78 77 / 1 / 0 round;
+  border-image: url("../assets/images/embroidery/photo-frame.webp") 78 77 / 1 / 0 round;
   filter: drop-shadow(0 3px 4px #53443155);
 }
 .mount img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
@@ -83,8 +83,10 @@ h2 { font-size: clamp(43px, 4.4vw, 72px); letter-spacing: -.045em; line-height: 
 .section-head .shop-links { flex-shrink: 0; }
 .text-link { gap: 9px; padding-block: 4px; white-space: nowrap; }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px clamp(16px,2.4vw,42px); }
-.toy-slider {
+.gallery-slider {
   --slide-gap: clamp(16px, 2.4vw, 42px);
+  --slide-ratio: 2/3;
+  --slide-height: 150cqw;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - 2 * var(--slide-gap)) / 3);
@@ -94,25 +96,26 @@ h2 { font-size: clamp(43px, 4.4vw, 72px); letter-spacing: -.045em; line-height: 
   scroll-behavior: smooth;
   scrollbar-width: none;
 }
-.toy-slider::-webkit-scrollbar { display: none; }
-.toy-slider .work {
+.gallery-slider::-webkit-scrollbar { display: none; }
+.gallery-slider .work {
   min-width: 0;
-  aspect-ratio: 2/3;
+  aspect-ratio: var(--slide-ratio);
   display: grid;
   place-items: center;
   container-type: inline-size;
   scroll-snap-align: start;
 }
-.toy-slider .photo:focus-visible { outline-offset: -4px; }
-.toy-slider-controls { justify-content: flex-end; margin-top: 16px; }
-.toy-slider-controls .circle:disabled { opacity: .4; cursor: default; background: transparent; }
+.painting-slider { --slide-ratio: 1; --slide-height: 100cqw; }
+.gallery-slider .photo:focus-visible { outline-offset: -4px; }
+.gallery-slider-controls { justify-content: flex-end; margin-top: 16px; }
+.gallery-slider-controls .circle:disabled { opacity: .4; cursor: default; background: transparent; }
 .photo { display: block; position: relative; }
 .photo img { width: 100%; height: auto; aspect-ratio: 1.357; object-fit: cover; }
-.toy-slider .photo img {
+.gallery-slider .photo img {
   width: auto;
   height: auto;
   max-width: 100cqw;
-  max-height: 150cqw;
+  max-height: var(--slide-height);
   aspect-ratio: auto;
   object-fit: contain;
 }
@@ -172,7 +175,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .section-description { margin-top: 12px; font-size: 15px; }
   .section-head { margin-bottom: 20px; }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; }
-  .toy-slider { --slide-gap: 16px; grid-auto-columns: calc((100% - var(--slide-gap)) / 2); }
+  .gallery-slider { --slide-gap: 16px; grid-auto-columns: calc((100% - var(--slide-gap)) / 2); }
   .work figcaption { margin-top: 8px; line-height: 1.2; }
   .viewer { padding: 10px; }
   .viewer-bar { font-size: 22px; }
@@ -187,8 +190,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .wrap { width: calc(100% - 32px); }
   .header-inner { column-gap: 8px; }
   .hero .primary { width: 100%; justify-content: center; }
-  .toy-slider { grid-auto-columns: 100%; }
-  .paintings .grid { gap: 12px; }
+  .gallery-slider { grid-auto-columns: 100%; }
   .shop-links { gap: 6px 12px; }
   .text-link { font-size: 13px; }
   .footer-inner { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -208,4 +210,4 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 720px), (hover: none) { .zoom { display: none; } }
 @media (max-height: 450px) { #viewer-image { max-height: calc(92dvh - 106px); } }
-@media (prefers-reduced-motion: reduce) { html, .toy-slider { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html, .gallery-slider { scroll-behavior: auto; } }
