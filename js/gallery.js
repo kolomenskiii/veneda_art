@@ -34,7 +34,8 @@ function setupSlider(name) {
   updateControls();
 }
 
-const extraToys = collections.toys.slice(6);
+const toysPerPage = 6;
+const extraToys = collections.toys.slice(toysPerPage);
 const moreToys = byId("toy-more");
 
 if (extraToys.length) {
@@ -42,13 +43,16 @@ if (extraToys.length) {
     link.closest("figure").hidden = true;
   }
   moreToys.hidden = false;
+  let revealed = 0;
   moreToys.addEventListener("click", () => {
-    for (const link of extraToys) {
+    const nextToys = extraToys.slice(revealed, revealed + toysPerPage);
+    for (const link of nextToys) {
       link.closest("figure").hidden = false;
     }
+    revealed += nextToys.length;
     moreToys.setAttribute("aria-expanded", "true");
-    moreToys.hidden = true;
-    extraToys[0].focus({ preventScroll: true });
+    moreToys.hidden = revealed >= extraToys.length;
+    nextToys[0].focus({ preventScroll: true });
   });
 }
 
